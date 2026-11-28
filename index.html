@@ -6,56 +6,59 @@
 <title>Tuition Finder — Find Home Tutors in Dhaka</title>
 <style>
   :root{
-    --amber:#f59e0b; --amber-dark:#d97706; --orange:#ea580c;
-    --cream:#fff7ed; --card:#ffffff; --ink:#292524; --muted:#78716c;
-    --soft:#ffedd5; --radius:26px;
+    --accent:#c2410c; --accent-dark:#9a3412; --accent-soft:#fdeede;
+    --cream:#fbf6ee; --card:#ffffff; --ink:#292524; --muted:#78716c;
+    --soft:#f5efe4; --line:#e5ddd0; --radius:16px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:linear-gradient(180deg,#fff7ed 0%,#ffedd5 55%,#fff7ed 100%);color:var(--ink);min-height:100vh}
-  header{background:linear-gradient(120deg,#f59e0b,#ea580c);color:#fff;padding:44px 20px 54px;text-align:center;border-radius:0 0 42px 42px;box-shadow:0 12px 30px rgba(234,88,12,.28)}
-  header h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800;letter-spacing:-.5px}
+  body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;font-variant-numeric:tabular-nums}
+  header{background:var(--accent);color:#fff;padding:44px 20px 54px;text-align:center}
+  header h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:700;letter-spacing:-.02em}
   header p{opacity:.95;margin-top:8px;font-size:clamp(.95rem,3vw,1.1rem)}
-  .pill{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);padding:5px 14px;border-radius:999px;font-size:.82rem;margin-bottom:14px;font-weight:600}
+  .pill{display:block;color:rgba(255,255,255,.85);font-size:.85rem;margin-bottom:12px;font-weight:600}
   main{max-width:1120px;margin:-30px auto 0;padding:0 16px 40px}
-  .toolbar{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:0 14px 34px rgba(146,64,14,.14);display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px}
-  .toolbar input,.toolbar select,.form-grid input,.form-grid select{width:100%;padding:13px 16px;border:2px solid #fed7aa;border-radius:16px;font-size:.98rem;background:#fffbf5;outline:none;transition:border-color .2s, box-shadow .2s;font-family:inherit}
-  .toolbar input:focus,.toolbar select:focus,.form-grid input:focus,.form-grid select:focus{border-color:var(--amber);box-shadow:0 0 0 4px rgba(245,158,11,.18)}
+  .toolbar{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 4px 16px rgba(41,37,36,.08);display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px}
+  .toolbar input,.toolbar select,.form-grid input,.form-grid select{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:10px;font-size:.98rem;background:#fff;outline:none;transition:border-color .15s;font-family:inherit}
+  .toolbar input:focus,.toolbar select:focus,.form-grid input:focus,.form-grid select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(194,65,12,.12)}
   .count{margin:22px 4px 12px;color:var(--muted);font-weight:600}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
-  @keyframes riseIn{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-  .card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 22px rgba(146,64,14,.10);transition:transform .28s ease,box-shadow .28s ease;animation:riseIn .55s ease both}
-  .card:hover{transform:translateY(-9px);box-shadow:0 22px 40px rgba(146,64,14,.22)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 10px rgba(41,37,36,.06);transition:border-color .15s}
+  .card:hover{border-color:#d8cbb8}
   .card img{width:100%;height:190px;object-fit:cover;display:block}
+  .post-photo{height:190px;background:var(--accent-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+  .post-photo span{font-size:44px;font-weight:700;color:var(--accent)}
+  .post-photo em{font-style:normal;font-size:.82rem;color:var(--muted)}
   .card-body{padding:20px 22px 22px}
-  .card h3{font-size:1.28rem;margin-bottom:2px}
+  .card h3{font-size:1.28rem;font-weight:700;margin-bottom:2px}
   .uni{color:var(--muted);font-size:.88rem;margin-bottom:12px}
   .tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
-  .tag{background:var(--soft);color:#9a3412;padding:5px 12px;border-radius:999px;font-size:.8rem;font-weight:700}
-  .tag.class{background:#fef3c7;color:#92400e}
+  .tag{background:var(--soft);color:#7c2d12;padding:4px 10px;border-radius:6px;font-size:.8rem;font-weight:600}
+  .tag.class{background:#eef2e4;color:#3f6212}
   .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:.92rem;margin-bottom:16px}
   .meta b{color:var(--ink)}
-  .salary{font-size:1.25rem;font-weight:800;color:var(--orange)}
+  .salary{font-size:1.25rem;font-weight:700;color:var(--accent)}
   .salary small{font-size:.8rem;color:var(--muted);font-weight:600}
-  .contact{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:2px dashed #fed7aa;padding-top:16px}
-  .call-btn{background:linear-gradient(120deg,var(--amber),var(--orange));color:#fff;text-decoration:none;padding:11px 20px;border-radius:999px;font-weight:700;font-size:.95rem;transition:transform .2s, box-shadow .2s;box-shadow:0 6px 16px rgba(234,88,12,.35)}
-  .call-btn:hover{transform:scale(1.05)}
-  .new-badge{background:#dc2626;color:#fff;font-size:.7rem;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.5px}
-  .empty{background:#fff;border-radius:var(--radius);padding:44px 20px;text-align:center;color:var(--muted);grid-column:1/-1;box-shadow:0 8px 22px rgba(146,64,14,.08)}
-  section.post{background:#fff;border-radius:var(--radius);padding:28px;margin-top:36px;box-shadow:0 14px 34px rgba(146,64,14,.12)}
-  section.post h2{font-size:1.5rem;margin-bottom:6px}
+  .contact{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:16px}
+  .call-btn{background:var(--accent);color:#fff;text-decoration:none;padding:11px 20px;border-radius:10px;font-weight:700;font-size:.95rem;transition:background-color .15s}
+  .call-btn:hover{background:var(--accent-dark)}
+  .new-badge{font-size:.75rem;font-weight:700;color:#b3261e}
+  .empty{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:44px 20px;text-align:center;color:var(--muted);grid-column:1/-1}
+  section.post{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;margin-top:36px;box-shadow:0 2px 10px rgba(41,37,36,.06)}
+  section.post h2{font-size:1.5rem;font-weight:700;margin-bottom:6px}
   section.post p.sub{color:var(--muted);margin-bottom:18px}
   .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .form-grid .full{grid-column:1/-1}
-  .post-btn{grid-column:1/-1;background:linear-gradient(120deg,var(--amber),var(--orange));color:#fff;border:none;padding:15px;border-radius:16px;font-size:1.05rem;font-weight:800;cursor:pointer;transition:transform .2s;font-family:inherit}
-  .post-btn:hover{transform:translateY(-2px)}
-  .toast{display:none;background:#166534;color:#fff;padding:12px 18px;border-radius:14px;margin-top:14px;font-weight:600}
+  .post-btn{grid-column:1/-1;background:var(--accent);color:#fff;border:none;padding:15px;border-radius:10px;font-size:1.05rem;font-weight:700;cursor:pointer;transition:background-color .15s;font-family:inherit}
+  .post-btn:hover{background:var(--accent-dark)}
+  .toast{display:none;background:#166534;color:#fff;padding:12px 18px;border-radius:10px;margin-top:14px;font-weight:600}
   footer{text-align:center;color:var(--muted);padding:26px 16px 34px;font-size:.92rem}
-  footer b{color:var(--orange)}
+  footer b{color:var(--accent)}
   @media(max-width:760px){
     .toolbar{grid-template-columns:1fr 1fr}
     .toolbar input{grid-column:1/-1}
     .form-grid{grid-template-columns:1fr}
   }
+
 </style>
 </head>
 <body>
@@ -67,7 +70,7 @@
 
 <main>
   <div class="toolbar">
-    <input type="search" id="searchBox" placeholder="Search tutor name, subject or area…">
+    <input type="search" id="searchBox" placeholder="Search tutors">
     <select id="subjectFilter">
       <option value="">All Subjects</option>
       <option>Mathematics</option><option>Physics</option><option>Chemistry</option>
@@ -170,9 +173,11 @@ function render(){
   grid.innerHTML = list.map(function(t, i){
     var tags = t.subjects.map(function(s){ return '<span class="tag">' + esc(s) + '</span>'; }).join("") +
                t.classes.map(function(c){ return '<span class="tag class">' + esc(c) + '</span>'; }).join("");
-    return '<article class="card" style="animation-delay:' + (i * 90) + 'ms">' +
-      '<img src="' + t.img + '" alt="Tutor teaching students" loading="lazy">' +
-      '<div class="card-body"><h3>' + esc(t.name) + (t.isPost ? ' <span class="new-badge">NEW POST</span>' : '') + '</h3>' +
+    var photo = t.isPost
+      ? '<div class="post-photo"><span>' + esc(t.name.charAt(0)) + '</span><em>Tuition wanted</em></div>'
+      : '<img src="' + t.img + '" alt="Tutor teaching students" loading="lazy">';
+    return '<article class="card">' + photo +
+      '<div class="card-body"><h3>' + esc(t.name) + (t.isPost ? ' <span class="new-badge">New post</span>' : '') + '</h3>' +
       '<p class="uni">' + esc(t.uni) + '</p>' +
       '<div class="tags">' + tags + '</div>' +
       '<div class="meta"><span>Area: <b>' + esc(t.area) + ', Dhaka</b></span><span>Experience: <b>' + esc(t.exp) + '</b></span>' +
